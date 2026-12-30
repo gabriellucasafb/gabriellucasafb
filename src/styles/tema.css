@@ -1,0 +1,72 @@
+/* Liga os nomes de cor do shadcn/ui aos tokens da marca. Qualquer componente do shadcn passa a usar estas cores.
+   Carregue depois de tokens.css. */
+:root, [data-theme] {
+  --background: var(--fundo);
+  --foreground: var(--texto);
+  --card: var(--fundo);
+  --card-foreground: var(--texto);
+  --popover: var(--fundo);
+  --popover-foreground: var(--texto);
+  --primary: var(--destaque);
+  --primary-hover: var(--destaque-forte);
+  --primary-foreground: var(--sobre-destaque);
+  --secondary: var(--fundo-suave);
+  --secondary-foreground: var(--texto);
+  --muted: var(--fundo-suave);
+  --muted-foreground: var(--texto-suave);
+  --accent: var(--destaque-suave);
+  --accent-foreground: var(--texto);
+  /* Erro sem vermelho: palavra "Erro:", ícone e borda de 2 px. */
+  --destructive: var(--texto);
+  --border: var(--borda);
+  --input: var(--borda-controle);
+  --ring: var(--foco);
+  --radius: var(--raio-p);
+  --overlay: color-mix(in srgb, var(--preto) 60%, transparent);
+}
+@theme inline {
+  --font-sans: var(--font-texto);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --radius-sm: var(--raio-pp);
+  --radius-md: var(--raio-p);
+  --radius-lg: var(--raio-g);
+  --shadow-md: var(--sombra-1);
+  --shadow-lg: var(--sombra-2);
+  /* Escala da marca: legenda 14, rotulo 15, texto-m 17, titulo-3 22. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: calc(20 / 14);
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: calc(22 / 15);
+  --text-base: 1.0625rem;
+  --text-base--line-height: calc(28 / 17);
+  --text-lg: 1.375rem;
+  --text-lg--line-height: calc(28 / 22);
+}
+@layer base {
+  /* O Tailwind 4 usa a cor do texto na borda; aqui o padrão é a borda da marca. */
+  *, ::before, ::after { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); }
+  /* Quem pede menos movimento recebe a tela parada. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot], [data-slot] *, [data-sonner-toast] { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}

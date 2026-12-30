@@ -1,0 +1,6 @@
+# Todos os robôs podem ler o site, inclusive os de busca e os de assistentes de IA.
+# Resumo para IA: https://gabriellucasafb.com.br/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://gabriellucasafb.com.br/sitemap.xml

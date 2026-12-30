@@ -1,0 +1,307 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/tema.css';
+
+@custom-variant escuro (&:where([data-theme='escuro'], [data-theme='escuro'] *));
+
+@theme {
+  /* Fundo da abertura e das estampas escuras. */
+  --color-noite: #130e22;
+  --color-roxo-profundo: #2c1a5e;
+  --color-lilas-claro: #e6ddff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Barra de rolagem: Chrome, Edge e Safari pelos seletores ::-webkit; o Firefox só aceita as cores. */
+  @media (forced-colors: none) {
+    ::-webkit-scrollbar {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--color-noite);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 0.25rem solid transparent;
+      border-radius: 999px;
+      background: var(--lilas) content-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-lilas-claro);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-color: var(--lilas) var(--color-noite);
+      }
+    }
+  }
+
+  body {
+    font-family: var(--font-texto);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    border-radius: var(--raio-pp);
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--destaque);
+    color: var(--sobre-destaque);
+  }
+}
+
+/* Estilos de texto do Design System, com redução em tela pequena. */
+@utility titulo-abertura {
+  font-size: clamp(2.375rem, 1.4rem + 4.2vw, 4.5rem);
+  line-height: 1.03;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+@utility titulo-1 {
+  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@utility titulo-2 {
+  font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+@utility titulo-3 {
+  font-size: 1.375rem;
+  line-height: 1.27;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility texto-g {
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+}
+@utility letreiro {
+  font-family: var(--font-letreiro);
+  font-size: clamp(3rem, 2rem + 5vw, 6rem);
+  line-height: 0.95;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@utility pagina {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 1.5rem;
+}
+
+/* Bloco colado na borda da tela: o recuo acompanha a largura da página. */
+@utility recuo-esquerdo {
+  padding-left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+}
+@utility recuo-direito {
+  padding-right: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+}
+
+/* Estampas da marca. O ladrilho repete em tamanho fixo, então o desenho não estica nem muda de peso. */
+@utility estampa-rostos {
+  background: #2c1a5e url('./assets/estampas/estampa-rostos.svg') center / 11rem;
+}
+@utility estampa-rostos-clara {
+  background: #e6ddff url('./assets/estampas/estampa-rostos-clara.svg') center / 11rem;
+}
+@utility estampa-chamas {
+  background: #2c1a5e url('./assets/estampas/estampa-chamas.svg') center / 11rem;
+}
+@utility estampa-chamas-clara {
+  background: #e6ddff url('./assets/estampas/estampa-chamas-clara.svg') center / 11rem;
+}
+
+/* A camada roxa por cima baixa o contraste do desenho, para ele não disputar com o texto ao lado. */
+@utility estampa-labareda {
+  background:
+    linear-gradient(rgb(44 26 94 / 0.66), rgb(44 26 94 / 0.66)),
+    #2c1a5e url('./assets/estampas/estampa-labareda.svg') center / 56rem;
+}
+
+/* Escurece de leve atrás do menu e da frase, para o texto ficar legível quando um fio de luz passa por trás. */
+.veu {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.38) 3.5rem, transparent 9rem),
+    radial-gradient(60rem 26rem at 50% 50%, rgb(0 0 0 / 0.28) 45%, transparent);
+}
+
+/* O mascote dá um pulo curto ao trocar de pose. */
+.pose-ativa {
+  transform-origin: 50% 100%;
+  animation: pular 280ms ease-out;
+}
+@keyframes pular {
+  from {
+    scale: 1.06 0.9;
+  }
+  60% {
+    scale: 0.98 1.04;
+  }
+}
+
+/* Ligação entre as peças do diagrama: vertical no celular, horizontal em tela larga. */
+.ligacao {
+  width: 2px;
+  height: 2.5rem;
+  background: repeating-linear-gradient(var(--angulo, 180deg), currentColor 0 6px, transparent 6px 12px);
+  background-size: 100% 12px;
+  animation: fluir 900ms linear infinite;
+
+  @media (width >= 80rem) {
+    --angulo: 90deg;
+    width: calc(100% - 0.5rem);
+    height: 2px;
+    background-size: 12px 100%;
+  }
+}
+.ligacao-vertical {
+  width: 2px;
+  height: 2.5rem;
+  background: repeating-linear-gradient(currentColor 0 6px, transparent 6px 12px);
+  background-size: 100% 12px;
+  animation: fluir 900ms linear infinite;
+}
+@keyframes fluir {
+  to {
+    background-position: 12px 12px;
+  }
+}
+
+/* Linha do tempo: --avanco vai de 0 a 1 em cada item, conforme a rolagem. */
+.trilha {
+  transform: scaleY(var(--avanco, 1));
+  transform-origin: top;
+  transition: transform 120ms linear;
+}
+.ponta {
+  position: absolute;
+  top: calc(var(--avanco, 1) * 100%);
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--destaque);
+  box-shadow: 0 0 14px 4px var(--destaque);
+  opacity: 0;
+  transition:
+    top 120ms linear,
+    opacity 200ms;
+}
+[data-ponta='true'] .ponta {
+  opacity: 1;
+}
+[data-aceso='true'] .bolinha {
+  animation: acender 600ms ease-out;
+}
+@keyframes acender {
+  from {
+    box-shadow: 0 0 0 0 var(--destaque);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+/* Foguinho: a imagem parada fica até a animada carregar, e volta quando a pessoa pausa. */
+.foguinho:not([data-pronto]) .em-movimento,
+.foguinho[data-pronto] .parado,
+:root:has([data-pausado]) .foguinho .em-movimento {
+  visibility: hidden;
+}
+:root:has([data-pausado]) .foguinho .parado {
+  visibility: visible;
+}
+
+/* Troca de página: a nova sobe por cima da antiga, e a capa do projeto anda de uma para a outra. */
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: entrar 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  mix-blend-mode: normal;
+}
+::view-transition-group(capa) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+dialog.menu {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(20rem, 85vw);
+  max-width: none;
+  border-left: 1px solid var(--borda);
+  background: var(--fundo);
+  color: var(--texto);
+
+  &::backdrop {
+    background: rgb(17 17 17 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pose-ativa,
+  .ligacao,
+  .ligacao-vertical,
+  .bolinha {
+    animation: none;
+  }
+
+  .foguinho .em-movimento {
+    display: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}

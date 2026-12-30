@@ -2,19 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "pnpm install",
   "buildCommand": "pnpm run build",
-  "outputDirectory": "out",
+  "outputDirectory": "dist",
   "framework": null,
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": "^(?!.*\\bpt\\b).*\\ben\\b.*"
-        }
+      "has": [{ "type": "header", "key": "accept-language", "value": ".*[eE][nN].*" }],
+      "missing": [
+        { "type": "header", "key": "accept-language", "value": ".*[pP][tT].*" },
+        { "type": "cookie", "key": "lang" }
       ],
-      "missing": [{ "type": "cookie", "key": "lang" }],
       "destination": "/en/",
       "permanent": false
     }
@@ -28,9 +26,17 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
+    },
+    {
+      "source": "/resume.pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }

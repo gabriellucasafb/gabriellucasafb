@@ -4,9 +4,9 @@
 .pnp.js
 .yarn/install-state.gz
 
-# next.js
-/.next/
-/out/
+# build
+/dist/
+/.ssr/
 
 # testing
 /coverage
@@ -30,6 +30,5 @@ pnpm-debug.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 /design-reference/

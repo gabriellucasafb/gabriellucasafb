@@ -1,0 +1,76 @@
+/* Copiado do Design System Gabriel Lucas 1.1.2. Mude lá primeiro e copie de novo. */
+@font-face{font-family:Archivo;src:url(../assets/fontes/Archivo-400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Dentes;src:url(../assets/fontes/Dentes-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root,[data-theme="claro"]{
+  color-scheme:light;
+  --preto:#111111;
+  --branco:#ffffff;
+  --roxo:#6a35db;
+  --lilas:#c3aeff;
+  --roxo-forte:#5b2ebf;
+  --roxo-profundo:#2c1a5e;
+  --fundo:#ffffff;
+  --fundo-suave:#f4f3f7;
+  --texto:#111111;
+  --texto-suave:#55525f;
+  --borda:#dcdae3;
+  --borda-controle:#7b7788;
+  --destaque:#6a35db;
+  --destaque-forte:#5b2ebf;
+  --sobre-destaque:#ffffff;
+  --destaque-suave:#f1ecff;
+  --foco:#6a35db;
+  --sombra-1:0 1px 2px rgba(17,17,17,0.10), 0 4px 12px rgba(17,17,17,0.06);
+  --sombra-2:0 2px 6px rgba(17,17,17,0.12), 0 16px 40px rgba(17,17,17,0.18);
+  --sombra-camada:0 0 18px rgba(11,6,24,0.55);
+  --silhueta-1:#f4f0ff;
+  --silhueta-2:#e6ddff;
+  --silhueta-3:#d3c3ff;
+  --silhueta-4:#a98af6;
+  --silhueta-5:#6a35db;
+}
+[data-theme="escuro"]{
+  color-scheme:dark;
+  --preto:#111111;
+  --branco:#ffffff;
+  --roxo:#6a35db;
+  --lilas:#c3aeff;
+  --roxo-forte:#5b2ebf;
+  --roxo-profundo:#2c1a5e;
+  --fundo:#111111;
+  --fundo-suave:#1c1a22;
+  --texto:#ffffff;
+  --texto-suave:#b9b5c6;
+  --borda:#35323f;
+  --borda-controle:#8a8599;
+  --destaque:#c3aeff;
+  --destaque-forte:#ddd0ff;
+  --sobre-destaque:#111111;
+  --destaque-suave:#261c40;
+  --foco:#c3aeff;
+  --sombra-1:0 1px 2px rgba(0,0,0,0.60);
+  --sombra-2:0 2px 6px rgba(0,0,0,0.60), 0 16px 40px rgba(0,0,0,0.60);
+  --sombra-camada:0 0 18px rgba(11,6,24,0.55);
+  --silhueta-1:#1a1428;
+  --silhueta-2:#2b1c55;
+  --silhueta-3:#4b2399;
+  --silhueta-4:#6a35db;
+  --silhueta-5:#c3aeff;
+}
+:root{
+  --espaco-1:4px;
+  --espaco-2:8px;
+  --espaco-3:12px;
+  --espaco-4:16px;
+  --espaco-6:24px;
+  --espaco-8:32px;
+  --espaco-12:48px;
+  --espaco-16:64px;
+  --espaco-24:96px;
+  --campo-curto:160px;--campo-medio:320px;--campo-longo:560px;
+  --raio-0:0;--raio-pp:4px;--raio-total:999px;
+  --raio-p:8px;
+  --raio-g:12px;
+  --font-texto:"Archivo", Arial, sans-serif;
+  --font-letreiro:"Dentes", "Archivo", "Arial Black", sans-serif;
+}
