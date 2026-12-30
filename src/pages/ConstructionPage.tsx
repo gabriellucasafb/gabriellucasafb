@@ -1,6 +1,5 @@
-import { AnimatedMascot } from '@/components/animated-mascot'
 import { ExternalLink } from '@/components/external-link'
-import { Logo } from '@/components/marca/logo'
+import { LogoFace } from '@/components/marca/logo'
 import { NeuroNoise } from '@/components/shader/neuro-noise'
 import { profiles, site } from '@/content/site'
 import { cn } from '@/lib/utils'
@@ -14,22 +13,20 @@ const languages = [
 
 const texts = {
   'pt-BR': {
-    status: 'Em construção',
-    title: 'Me acompanhe por aqui por enquanto',
+    title: 'Em construção',
+    text: 'Me acompanhe por aqui por enquanto',
     language: 'Idioma',
     profiles: 'Perfis',
     newTab: 'abre em nova aba',
     background: ['Pausar a animação do fundo', 'Continuar a animação do fundo'],
-    mascot: ['Pausar a animação do mascote', 'Continuar a animação do mascote'],
   },
   en: {
-    status: 'Coming soon',
-    title: 'In the meantime, find me here',
+    title: 'Coming soon',
+    text: 'In the meantime, find me here',
     language: 'Language',
     profiles: 'Profiles',
     newTab: 'opens in a new tab',
     background: ['Pause the background animation', 'Resume the background animation'],
-    mascot: ['Pause the mascot animation', 'Resume the mascot animation'],
   },
 } as const
 
@@ -43,12 +40,10 @@ export function ConstructionPage({ locale }: { locale: Locale }) {
       className="relative isolate flex min-h-svh flex-col overflow-hidden bg-noite text-foreground [--fundo-logo:var(--color-noite)]"
     >
       <NeuroNoise labels={text.background} />
-      {/* Escurece o lado do texto, para ele não perder contraste quando um fio claro passa por trás. */}
-      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-black/45 to-transparent" />
+      {/* Escurece de leve o centro, para o texto não perder contraste quando um fio claro passa por trás. */}
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(38rem_24rem,rgb(0_0_0/0.35)_50%,transparent)]" />
 
-      <header className="pagina relative flex h-18 w-full items-center justify-between">
-        <Logo className="h-10 w-auto min-[360px]:h-11" />
-        <span className="sr-only">{site.name}</span>
+      <header className="pagina relative flex h-18 w-full items-center justify-end">
         <nav aria-label={text.language}>
           <ul className="flex text-sm font-semibold">
             {languages.map(({ locale: option, label, name, href }) => (
@@ -72,32 +67,20 @@ export function ConstructionPage({ locale }: { locale: Locale }) {
         </nav>
       </header>
 
-      <main className="pagina relative grid w-full grow items-center gap-8 pb-20 lg:grid-cols-2 lg:pb-18">
-        <div className="pt-8 lg:pt-0">
-          <p className="text-sm font-semibold text-primary">{text.status}</p>
-          <h1 className="titulo-abertura mt-4 max-w-[14ch]">{text.title}</h1>
-          <ul aria-label={text.profiles} className="mt-8 flex flex-wrap gap-3">
-            {profiles.map(({ label, href }) => (
-              <li key={label}>
-                <ExternalLink href={href} variant="secondary" size="lg" newTabLabel={text.newTab}>
-                  {label}
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {/* A luz roxa atrás separa o mascote, que é escuro, do fundo. */}
-        <div className="relative grid place-items-center">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-1/2 size-[24rem] -translate-1/2 bg-[radial-gradient(closest-side,#a98af6,#7a45ee_45%,transparent)] lg:size-[42rem]"
-          />
-          <AnimatedMascot
-            drawing="notebook"
-            labels={text.mascot}
-            className="aspect-square w-full max-w-[17rem] lg:max-w-[27rem]"
-          />
-        </div>
+      <main className="pagina relative flex w-full grow flex-col items-center justify-center pt-4 pb-22 text-center">
+        <LogoFace className="size-24 lg:size-28" />
+        <span className="sr-only">{site.name}</span>
+        <h1 className="titulo-1 mt-8">{text.title}</h1>
+        <p className="texto-g mt-3">{text.text}</p>
+        <ul aria-label={text.profiles} className="mt-8 flex max-w-72 flex-wrap justify-center gap-1 sm:max-w-none">
+          {profiles.map(({ label, href }) => (
+            <li key={label}>
+              <ExternalLink href={href} variant="ghost" newTabLabel={text.newTab}>
+                {label}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
       </main>
     </div>
   )
