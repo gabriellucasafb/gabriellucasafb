@@ -2,7 +2,7 @@ export const site = {
   name: 'Gabriel Lucas',
   role: 'Software Engineer',
   location: 'Araripina, Pernambuco',
-  headline: 'Sistemas para problemas que parecem grandes demais',
+  headline: 'Soluções para problemas que parecem grandes demais',
   email: 'contato@gabriellucasafb.com.br',
   resume: '/resume.pdf',
 }
