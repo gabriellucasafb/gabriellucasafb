@@ -93,7 +93,7 @@ export const digigessoCaseStudy: CaseStudy = {
     {
       title: 'Minha participação',
       paragraphs: [
-        'Desenvolvi o sistema do levantamento à operação: modelagem, API, painel, totem e módulo de pedidos. Um colega da equipe cuidou de parte da configuração de implantação, de ajustes de login em produção e dos scripts de backup.',
+        'Fiz o levantamento, a modelagem, a API, o painel, o totem e o módulo de pedidos.',
       ],
     },
   ],

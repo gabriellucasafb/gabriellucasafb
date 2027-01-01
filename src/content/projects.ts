@@ -168,7 +168,7 @@ const projects: Project[] = [
       'A produção era riscada em uma placa de gesso, na própria fábrica. Para saber o estoque, a gestora precisava ir até lá, longe da cidade e do escritório.',
     audience: 'A gestora e os operários de uma fábrica do polo gesseiro do Araripe, em Pernambuco.',
     contribution:
-      'Do levantamento à operação: modelagem, API, painel, totem e módulo de pedidos.',
+      'Levantamento, modelagem, API, painel, totem e módulo de pedidos.',
     architecture: {
       title: 'O caminho do dado, do totem à gestora',
       phases: [
