@@ -25,8 +25,8 @@ export function Contact({ pose }: ContactProps) {
         className="relative overflow-hidden bg-noite text-foreground"
       >
         <NeuroNoise />
-        {/* Escurece o lado do texto, para ele não perder contraste quando um fio claro passa por trás. */}
-        <div aria-hidden className="absolute inset-0 bg-linear-to-r from-black/45 to-transparent" />
+        {/* Escurece atrás do texto, para ele não perder contraste quando um fio claro passa. No celular, o texto ocupa a largura toda. */}
+        <div aria-hidden className="absolute inset-0 bg-linear-to-r from-black/45 to-black/45 lg:to-transparent" />
         <div className="pagina relative lg:grid lg:min-h-[36rem] lg:grid-cols-2">
           <div className="relative z-10 flex flex-col justify-center py-16 lg:py-24">
             <h2 id="contato-titulo" className="titulo-1">
@@ -51,13 +51,13 @@ export function Contact({ pose }: ContactProps) {
               <CopyEmail onResult={(copied) => setReaction(copied ? 'comemorando' : 'rosto-grito')} />
             </div>
           </div>
-          {/* A luz roxa atrás separa o mascote, que é escuro, do fundo. */}
-          <div className="relative h-72 lg:h-auto">
+          {/* Só no computador: no celular, a seção fica com o texto. A luz roxa separa o mascote, que é escuro, do fundo. */}
+          <div className="relative hidden lg:block">
             <div
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-1/2 size-[28rem] -translate-1/2 bg-[radial-gradient(closest-side,#a98af6,#7a45ee_45%,transparent)] lg:top-[56%] lg:left-[62%] lg:size-[46rem]"
+              className="pointer-events-none absolute top-[56%] left-[62%] size-[46rem] -translate-1/2 bg-[radial-gradient(closest-side,#a98af6,#7a45ee_45%,transparent)]"
             />
-            <div className="absolute bottom-0 left-1/2 h-full lg:left-[62%] lg:h-[80%]">
+            <div className="absolute bottom-0 left-[62%] h-[80%]">
               <MascotReaction
                 drawings={[pose, 'joia', 'comemorando', 'rosto-grito']}
                 current={reaction ?? pose}

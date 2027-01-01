@@ -57,6 +57,7 @@ export function MascotReaction({ drawings: options, current }: MascotReactionPro
         alt=""
         width={width}
         height={height}
+        loading="lazy"
         fetchPriority={option === current ? 'auto' : 'low'}
         className={cn(
           'absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2',
