@@ -71,7 +71,7 @@ export const vitaworkCaseStudy: CaseStudy = {
     {
       title: 'Minha participação',
       paragraphs: [
-        'Desenvolvi a base atual: modelagem, arquitetura, interface, testes e preparação da instalação. As regras de negócio foram definidas junto com o time da UPE e a coordenação técnica. A primeira versão, em PHP, foi iniciada por outro desenvolvedor.',
+        'Desenvolvi a base atual: modelagem, arquitetura, interface, testes e preparação da instalação. As regras de negócio foram definidas junto com o time da UPE e a coordenação técnica.',
       ],
     },
   ],
